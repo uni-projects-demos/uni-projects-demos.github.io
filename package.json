@@ -1,19 +1,19 @@
 {
-  "name": "github-sites-gallery",
+  "name": "uni-projects-demos",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Preview gallery of sites deployed from and linked to public and private user and org repositories.",
+  "description": "Showcasing interactive UI demonstrative examples of advanced multidisciplinary studies including applied computing, software, data (AI/ML), systems and cognate engineering fields, full-stack web development and GIS across multiple universities worldwide, including Auckland and Canterbury, New Zealand, Uppsala, Sweden, and the United Kingdom with formal international exchanges, extensive collaboration and an overall distinction average.",
   "author": "profile-icons",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/profile-icons/github-sites-gallery.git"
+    "url": "git+https://github.com/uni-projects-demos/uni-projects-demos.github.io.git"
   },
   "bugs": {
-    "url": "https://github.com/profile-icons/github-sites-gallery/issues"
+    "url": "https://github.com/uni-projects-demos/uni-projects-demos.github.io/issues"
   },
   "engines": {
-    "node": ">=26.13"
+    "node": ">=26.14"
   },
   "scripts": {
     "dev": "vite dev",
@@ -30,22 +30,22 @@
     "fuse.js": "^6.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.9",
+    "@biomejs/biome": "2.6.10",
     "@iconify-json/bi": "^1.2.7",
     "@octokit/types": "^18.0.0",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.0",
-    "@sveltejs/vite-plugin-svelte": "^7.3.2",
-    "@types/node": "^26.6.7",
-    "octokit": "^5.0.5",
-    "playwright": "^1.65.1",
+    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/node": "^26.6.11",
+    "octokit": "^5.0.7",
+    "playwright": "^1.65.2",
     "sass": "^1.108.2",
-    "simple-icons": "^16.38.1",
-    "svelte": "^5.59.1",
-    "svelte-check": "^4.7.8",
+    "simple-icons": "^16.39.0",
+    "svelte": "^5.60.1",
+    "svelte-check": "^4.7.9",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^8.3.8"
+    "vite": "^8.4.1"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

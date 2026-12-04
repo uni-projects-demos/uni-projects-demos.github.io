@@ -1,0 +1,25 @@
+User-agent: Googlebot
+User-agent: Googlebot-Image
+User-agent: Googlebot-News
+User-agent: Googlebot-Video
+User-agent: bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+User-agent: YandexBot
+User-agent: YandexImages
+User-agent: Baiduspider
+User-agent: QwantBot
+User-agent: MojeekBot
+User-agent: SeznamBot
+User-agent: Yeti
+User-agent: Sogou web spider
+User-agent: PetalBot
+User-agent: YepBot
+User-agent: AhrefsBot
+User-agent: 360Spider
+Allow: /
+
+User-agent: *
+Disallow: /
+
+Sitemap: https://uni-projects-demos.github.io/sitemap.xml

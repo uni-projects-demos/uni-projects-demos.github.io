@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://uni-git-projects.github.io/</loc>
+  </url>
+</urlset>
+
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/</loc>
+  </url>
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/christchurch-airport-parking/</loc>
+  </url>
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/ai-quarto-3d/</loc>
+  </url>
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/atari-rl/</loc>
+  </url>
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/it-network-eng-sims/</loc>
+  </url>
+
+  <url>
+    <loc>https://uni-projects-demos.github.io/advanced-requirements-eng/</loc>
+  </url>
+
+</urlset>

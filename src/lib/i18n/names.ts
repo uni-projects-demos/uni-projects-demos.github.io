@@ -1,3 +1,7 @@
+import languageNames from './lang_names.json'
+
+const names: Readonly<Record<string, Readonly<Record<string, string>>>> = languageNames
+
 export const engLocaleNames: Readonly<Record<string, string>> = {
   af: 'Afrikaans',
   am: 'Amharic',
@@ -20,9 +24,11 @@ export const engLocaleNames: Readonly<Record<string, string>> = {
   en: 'English',
   es: 'Spanish',
   et: 'Estonian',
+  eu: 'Basque',
   fa: 'Persian',
   ff: 'Fulah',
   fi: 'Finnish',
+  fj: 'Fijian',
   fr: 'French',
   fy: 'Western Frisian',
   ga: 'Irish',
@@ -61,6 +67,7 @@ export const engLocaleNames: Readonly<Record<string, string>> = {
   mn: 'Mongolian',
   mr: 'Marathi',
   ms: 'Malay',
+  mt: 'Maltese',
   my: 'Burmese',
   ne: 'Nepali',
   nl: 'Dutch',
@@ -75,6 +82,7 @@ export const engLocaleNames: Readonly<Record<string, string>> = {
   ro: 'Romanian',
   ru: 'Russian',
   sd: 'Sindhi',
+  se: 'Northern Sámi',
   si: 'Sinhala',
   sk: 'Slovak',
   sl: 'Slovenian',
@@ -98,6 +106,7 @@ export const engLocaleNames: Readonly<Record<string, string>> = {
   xh: 'Xhosa',
   yi: 'Yiddish',
   yo: 'Yoruba',
+  yue: 'Cantonese',
   zh: 'Chinese',
   zu: 'Zulu',
 }
@@ -120,6 +129,9 @@ function displayNamesFor(displayLocale: string): Intl.DisplayNames {
 
 export function localeDisplayName(code: string, displayLocale: string): string {
   const fb: string = engLocaleNames[code] ?? code
+
+  const bundled: string | undefined = names[displayLocale]?.[code]
+  if (bundled) return bundled
 
   if (preciseNames.has(code)) {
     return fb
