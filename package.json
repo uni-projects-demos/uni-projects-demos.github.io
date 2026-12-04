@@ -1,0 +1,57 @@
+{
+  "name": "github-sites-gallery",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Preview gallery of sites deployed from and linked to public and private user and org repositories.",
+  "author": "profile-icons",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/profile-icons/github-sites-gallery.git"
+  },
+  "bugs": {
+    "url": "https://github.com/profile-icons/github-sites-gallery/issues"
+  },
+  "engines": {
+    "node": ">=26.13"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "vite build",
+    "preview": "vite preview",
+    "prepare:data": "tsx scripts/sites.ts && tsx scripts/translate.ts && tsx scripts/capture.ts",
+    "translate:descriptions": "tsx scripts/translate.ts",
+    "dev:data": "npm run prepare:data && npm run dev",
+    "build:data": "npm run prepare:data && npm run build",
+    "verify": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && biome check .&& cargo fmt --manifest-path scripts/translator/Cargo.toml --check && cargo clippy --manifest-path scripts/translator/Cargo.toml --all-targets -- -D warnings",
+    "verify:fix": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && biome check --write . && cargo fmt --manifest-path scripts/translator/Cargo.toml && cargo clippy --manifest-path scripts/translator/Cargo.toml --all-targets --fix --allow-dirty --allow-staged -- -D warnings"
+  },
+  "dependencies": {
+    "fuse.js": "^6.1.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.9",
+    "@iconify-json/bi": "^1.2.7",
+    "@octokit/types": "^18.0.0",
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.4.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/node": "^26.6.7",
+    "octokit": "^5.0.5",
+    "playwright": "^1.65.1",
+    "sass": "^1.108.2",
+    "simple-icons": "^16.38.1",
+    "svelte": "^5.59.1",
+    "svelte-check": "^4.7.8",
+    "tsx": "^4.23.15",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.8"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "allowScripts": {
+    "@parcel/watcher@2.6.0": true,
+    "esbuild@0.28.2": true
+  }
+}
