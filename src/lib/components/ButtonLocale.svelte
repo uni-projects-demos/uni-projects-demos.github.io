@@ -1,21 +1,16 @@
 <script lang="ts">
-  import { type Locale, locale, localeDisplayName, setLocale, supLocales, t } from '#lib/i18n/index.ts'
+  import { type Locale, locale, localeLabels, matchesLocaleSearch, setLocale, supLocales, t } from '#lib/i18n/index.ts'
+  import type { LocaleLabels } from '#lib/i18n/names.ts'
 
   let dialog: HTMLDialogElement
   let search: string = ''
   let isErr: boolean = false
   let sel: number = 0
-  let displayNames: Record<Locale, string>
-  let query: string
+  let displayNames: Record<Locale, LocaleLabels>
   let filtered: Locale[]
 
-  $: displayNames = Object.fromEntries(supLocales.map((code: Locale): [Locale, string] => [code, localeDisplayName(code, $locale)]))
-  $: query = norm(search)
-  $: filtered = supLocales.filter((code: Locale): boolean => norm(`${displayNames[code]} ${code}`).includes(query))
-
-  function norm(val: string): string {
-    return val.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-  }
+  $: displayNames = Object.fromEntries(supLocales.map((code) => [code, localeLabels(code, $locale)]))
+  $: filtered = supLocales.filter((code) => matchesLocaleSearch(code, displayNames[code] ?? localeLabels(code, $locale), search))
 
   function openDialog(): void {
     sel += 1
@@ -82,7 +77,7 @@
       <div class="locale-grid" translate="no">
         {#each filtered as code (code)}
           <button class:selected={code === $locale} type="button" aria-pressed={code === $locale} onclick={(): Promise<void> => choose(code)}>
-            <span lang={code === 'ns' ? 'nso' : code}>{displayNames[code]}</span>
+            <span lang={$locale === 'ns' ? 'nso' : $locale} dir="auto">{displayNames[code]?.localized ?? code.toUpperCase()}</span>
             <small dir="ltr">{code.toUpperCase()}</small>
           </button>
         {/each}

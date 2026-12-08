@@ -157,8 +157,10 @@ vite.config.ts.timestamp-*
 .nx/migrate-runs
 
 build/
-static/
-src/lib/data/sites.json
+static/*
+!static/robots.txt
+!static/sitemap.xml
+src/lib/data/*.json
 scripts/translator/target/
 **/target/
 

@@ -36,6 +36,7 @@ export interface Site {
   readonly createdAt: string | null
   readonly activityAt: string | null
   readonly screenshot: string
+  readonly screenshotDark?: string
 }
 
 export interface Profile {

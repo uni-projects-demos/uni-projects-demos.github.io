@@ -111,40 +111,59 @@ export const engLocaleNames: Readonly<Record<string, string>> = {
   zu: 'Zulu',
 }
 
-const preciseNames: ReadonlySet<string> = new Set(['ns', 'tl'])
-const displayNames: Map<string, Intl.DisplayNames> = new Map<string, Intl.DisplayNames>()
+const displayNames = new Map<string, Intl.DisplayNames | undefined>()
 
-function displayNamesFor(displayLocale: string): Intl.DisplayNames {
-  let formatter: Intl.DisplayNames | undefined = displayNames.get(displayLocale)
-  if (formatter === undefined) {
+export function intlLocale(code: string): string {
+  return code === 'ns' ? 'nso' : code
+}
+
+function displayNamesFor(displayLocale: string): Intl.DisplayNames | undefined {
+  const requested = intlLocale(displayLocale)
+  if (!displayNames.has(requested)) {
+    let formatter: Intl.DisplayNames | undefined
     try {
-      formatter = new Intl.DisplayNames([displayLocale], { type: 'language', fallback: 'none' })
-    } catch {
-      formatter = new Intl.DisplayNames(['en'], { type: 'language', fallback: 'none' })
-    }
-    displayNames.set(displayLocale, formatter)
+      if (Intl.DisplayNames.supportedLocalesOf([requested]).length > 0) {
+        formatter = new Intl.DisplayNames([requested], { type: 'language', fallback: 'none' })
+      }
+    } catch {}
+    displayNames.set(requested, formatter)
   }
-  return formatter
+  return displayNames.get(requested)
 }
 
 export function localeDisplayName(code: string, displayLocale: string): string {
-  const fb: string = engLocaleNames[code] ?? code
-
-  const bundled: string | undefined = names[displayLocale]?.[code]
+  const bundled = names[displayLocale]?.[code]
   if (bundled) return bundled
 
-  if (preciseNames.has(code)) {
-    return fb
+  if (code !== 'tl') {
+    try {
+      const name = displayNamesFor(displayLocale)?.of(intlLocale(code))
+      if (name && name.toLowerCase() !== intlLocale(code).toLowerCase()) return name
+    } catch {}
   }
+  return displayLocale === 'en' ? (engLocaleNames[code] ?? code) : code.toUpperCase()
+}
 
-  try {
-    const name: string | undefined = displayNamesFor(
-      displayLocale === 'ns' ? 'nso' : displayLocale,
-    ).of(code)
-    if (name !== undefined && name.toLowerCase() !== code.toLowerCase()) {
-      return name
-    }
-  } catch {}
+export interface LocaleLabels {
+  native: string
+  localized: string
+  english: string
+}
 
-  return fb
+export function localeLabels(code: string, displayLocale: string): LocaleLabels {
+  return {
+    native: localeDisplayName(code, code),
+    localized: localeDisplayName(code, displayLocale),
+    english: engLocaleNames[code] ?? code,
+  }
+}
+
+function normalizeSearch(value: string): string {
+  return value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+}
+
+export function matchesLocaleSearch(code: string, labels: LocaleLabels, query: string): boolean {
+  return normalizeSearch(`${labels.native} ${labels.localized} ${labels.english} ${code}`).includes(
+    normalizeSearch(query),
+  )
 }

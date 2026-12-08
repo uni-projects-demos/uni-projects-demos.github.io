@@ -13,7 +13,7 @@
   "ownerTitle": "{name} 嘅",
   "sitesTitle": "網站",
   "pageTitle": "{name} 嘅網站",
-  "deployed": "{count} 個已部署嘅儲存庫",
+  "deployed": "{count} 個儲存庫",
   "openGithub": "喺 GitHub 開啟 {name}",
   "openSource": "喺 GitHub 開啟呢個網站嘅原始碼儲存庫",
   "toolbar": "搜尋、篩選同排序",

@@ -13,7 +13,7 @@
   "ownerTitle": "{name}'s",
   "sitesTitle": "Sites",
   "pageTitle": "{name}'s Sites",
-  "deployed": "{count} deployed repositories",
+  "deployed": "{count} repositories",
   "openGithub": "Open {name} on GitHub",
   "openSource": "Open this site's source repository on GitHub",
   "toolbar": "Search, filter and sort",
@@ -74,5 +74,5 @@
   "starCount": "{count} stars",
   "forkCount": "{count} forks",
   "contributorCount": "{count} contributors",
-  "metaDescription": "A searchable preview gallery of Pages and description-linked deployed sites for owned GitHub repositories using SvelteKit."
+  "metaDescription": "A searchable preview gallery of Pages and description-linked deployed sites for owned GitHub repositories using SvelteKit"
 }

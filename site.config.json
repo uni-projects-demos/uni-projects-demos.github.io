@@ -1,5 +1,6 @@
 {
   "name": "Adam Ross",
+  "profile": "r055a",
   "usernames": ["uni-projects-demos"],
   "links": {
     "buymeacoffee": "https://buymeacoffee.com/kawhe.kiwi",
@@ -29,7 +30,6 @@
     "cs",
     "da",
     "nl",
-    "en",
     "et",
     "fi",
     "fr",
@@ -109,5 +109,9 @@
     "yo",
     "zu"
   ],
-  "gaId": "G-9E7EM5P84Q"
+  "seo": {
+    "title": "{name} | Uni Project Web UI Gallery",
+    "description": "Multilingual interactive UI demonstrations of advanced multidisciplinary studies, including software, systems and cognate engineering, AI/ML, DevOps, full-stack web development, and GIS across multiple universities worldwide with extensive collaboration and an overall distinction average",
+    "gaId": "G-9E7EM5P84Q"
+  }
 }

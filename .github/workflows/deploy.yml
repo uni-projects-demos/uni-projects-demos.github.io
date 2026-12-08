@@ -28,10 +28,13 @@ jobs:
       id-token: write
 
     steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
       - name: Config
         uses: actions/configure-pages@v6
 
-      - name: Configure path
+      - name: Config
         shell: bash
         run: |
           repo="${GITHUB_REPOSITORY##*/}"
@@ -43,7 +46,7 @@ jobs:
 
       - name: Build
         id: gallery
-        uses: $/.github/actions/build-gallery
+        uses: ./.github/actions/build-gallery
         with:
           gh_pat: ${{ secrets.GH_PAT }}
           is_reuse_translator: ${{ github.event_name == 'push' }}

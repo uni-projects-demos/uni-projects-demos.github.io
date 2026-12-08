@@ -1,5 +1,13 @@
+import { readFile } from 'node:fs/promises'
 import bootstrap from '@iconify-json/bi/icons.json' with { type: 'json' }
 import * as brands from 'simple-icons'
+import { readProfileUsername } from '#lib/profile.ts'
+import {
+  matchingTranslations,
+  optionalString,
+  resolveSeoConfig,
+  type SeoTranslations,
+} from '#lib/seo.ts'
 import { readSiteConfig } from '#lib/server/site-config.ts'
 import type { SiteLink } from '#lib/types.ts'
 
@@ -14,10 +22,24 @@ function readLinks(links: unknown): Record<string, unknown> {
   return links as Record<string, unknown>
 }
 
-export async function load(): Promise<{ siteLinks: SiteLink[]; name: string; gaId: string }> {
+export async function load(): Promise<{
+  siteLinks: SiteLink[]
+  name: string
+  profile: string
+  gaId: string
+  seo: { title: string; description: string; translations: SeoTranslations['translations'] }
+}> {
   const config = await readSiteConfig()
   const name = optionalString(config.name, 'name')
-  const gaId = optionalString(config.gaId, 'gaId')
+  const profile = readProfileUsername(config.profile)
+  const { gaId, ...source } = resolveSeoConfig(config)
+  let generated: SeoTranslations | undefined
+  try {
+    generated = JSON.parse(await readFile('src/lib/data/seo.json', 'utf8')) as SeoTranslations
+  } catch (error) {
+    if (!(error instanceof Error && 'code' in error && error.code === 'ENOENT')) throw error
+  }
+  const seo = { ...source, translations: matchingTranslations(source, generated) }
   if (gaId && !/^G-[A-Z0-9]+$/u.test(gaId)) {
     throw new Error('Expected "gaId" to be a GA4 measurement ID (G-...).')
   }
@@ -41,11 +63,5 @@ export async function load(): Promise<{ siteLinks: SiteLink[]; name: string; gaI
       iconBody: brand ? `<path d="${brand.path}"/>` : icon.body,
     })
   }
-  return { siteLinks, name, gaId }
-}
-
-function optionalString(value: unknown, key: string): string {
-  if (value === undefined) return ''
-  if (typeof value !== 'string') throw new Error(`Expected "${key}" to be a string.`)
-  return value.trim()
+  return { siteLinks, name, profile, gaId, seo }
 }

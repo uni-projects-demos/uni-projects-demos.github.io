@@ -188,7 +188,7 @@
                 rel="noreferrer"
                 aria-label={$t('openGithub', { name: profileName })}
         >
-          <img class="brand-avatar" src="https://avatars.githubusercontent.com/u/14985050?v=4" alt="" width="34" height="34" />
+          <img class="brand-avatar" src={metadata.profile.avatarUrl} alt="" width="34" height="34" />
         </a>
         <div>
           <h1>{$t('pageTitle', { name: titleName })}</h1>
@@ -265,7 +265,7 @@
     {#if pageSites.length}
       <div class="site-grid" style={`--columns: ${cols}; --rows: ${rows};`}>
         {#each pageSites as site (site.repoUrl)}
-          <SiteCard {site} />
+          <SiteCard {site} {theme} />
         {/each}
       </div>
     {:else}

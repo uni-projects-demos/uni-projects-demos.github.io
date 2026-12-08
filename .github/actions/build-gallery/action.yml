@@ -59,7 +59,7 @@ runs:
           echo "enabled=false" >> "$GITHUB_OUTPUT"
         fi
 
-    - name: Translator source
+    - name: Translator src
       if: inputs.is_reuse_translator == 'true' && github.repository == 'profile-icons/github-sites-gallery' && github.event_name == 'push'
       id: translator_key
       shell: bash
@@ -90,7 +90,7 @@ runs:
           echo "No downloadable translator release; a new binary will be built."
         fi
 
-    - name: Translator binary
+    - name: Translator bin
       if: inputs.is_reuse_translator == 'true' && github.repository == 'profile-icons/github-sites-gallery' && github.event_name == 'push'
       id: translator
       shell: bash

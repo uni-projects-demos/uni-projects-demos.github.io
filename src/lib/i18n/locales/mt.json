@@ -13,7 +13,7 @@
   "ownerTitle": "ta’ {name}",
   "sitesTitle": "Siti",
   "pageTitle": "Siti ta’ {name}",
-  "deployed": "{count} repożitorji ppubblikati",
+  "deployed": "{count} repożitorji",
   "openGithub": "Iftaħ {name} fuq GitHub",
   "openSource": "Iftaħ ir-repożitorju tas-sors ta’ dan is-sit fuq GitHub",
   "toolbar": "Fittex, iffiltra u ordna",

@@ -3,8 +3,8 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Showcasing interactive UI demonstrative examples of advanced multidisciplinary studies including applied computing, software, data (AI/ML), systems and cognate engineering fields, full-stack web development and GIS across multiple universities worldwide, including Auckland and Canterbury, New Zealand, Uppsala, Sweden, and the United Kingdom with formal international exchanges, extensive collaboration and an overall distinction average.",
-  "author": "profile-icons",
+  "description": "Multilingual interactive UI demonstrations of advanced multidisciplinary studies, including software, systems and cognate engineering, AI/ML, DevOps, full-stack web development, and GIS across multiple universities worldwide with extensive collaboration and an overall distinction average.",
+  "author": "Adam Ross",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/uni-projects-demos/uni-projects-demos.github.io.git"
@@ -13,39 +13,38 @@
     "url": "https://github.com/uni-projects-demos/uni-projects-demos.github.io/issues"
   },
   "engines": {
-    "node": ">=26.14"
+    "node": ">=26.13"
   },
   "scripts": {
     "dev": "vite dev",
     "build": "vite build",
     "preview": "vite preview",
     "prepare:data": "tsx scripts/sites.ts && tsx scripts/translate.ts && tsx scripts/capture.ts",
-    "translate:descriptions": "tsx scripts/translate.ts",
     "dev:data": "npm run prepare:data && npm run dev",
     "build:data": "npm run prepare:data && npm run build",
     "verify": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && biome check .&& cargo fmt --manifest-path scripts/translator/Cargo.toml --check && cargo clippy --manifest-path scripts/translator/Cargo.toml --all-targets -- -D warnings",
     "verify:fix": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json && biome check --write . && cargo fmt --manifest-path scripts/translator/Cargo.toml && cargo clippy --manifest-path scripts/translator/Cargo.toml --all-targets --fix --allow-dirty --allow-staged -- -D warnings"
   },
   "dependencies": {
-    "fuse.js": "^6.1.0"
+    "fuse.js": "^7.5.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
     "@iconify-json/bi": "^1.2.7",
-    "@octokit/types": "^18.0.0",
+    "@octokit/types": "^19.0.0",
     "@sveltejs/adapter-static": "^4.0.1",
-    "@sveltejs/kit": "^3.4.1",
+    "@sveltejs/kit": "^3.5.1",
     "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@types/node": "^26.6.11",
     "octokit": "^5.0.7",
     "playwright": "^1.65.2",
     "sass": "^1.108.2",
-    "simple-icons": "^16.39.0",
-    "svelte": "^5.60.1",
+    "simple-icons": "^16.40.0",
+    "svelte": "^5.60.2",
     "svelte-check": "^4.7.9",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vite": "^8.4.1"
+    "vite": "^8.4.2"
   },
   "imports": {
     "#lib/*": "./src/lib/*"

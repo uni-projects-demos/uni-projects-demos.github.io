@@ -2,6 +2,9 @@ import { loadEnvFile } from 'node:process'
 import { readSiteConfig } from '#lib/server/site-config.ts'
 
 export type AuthMode = 'anonymous' | 'installation' | 'pat'
+export type ScreenshotThemes = Readonly<
+  Record<string, Readonly<Partial<Record<'light' | 'dark', string>>>>
+>
 
 export interface AppConfig {
   readonly logins: readonly string[]
@@ -10,12 +13,13 @@ export interface AppConfig {
   readonly authMode: AuthMode
   readonly srcRepoUrl: string | null
   readonly screenshotDelayMS: number
+  readonly screenshotThemes: ScreenshotThemes
 }
 
 export async function loadConfig(): Promise<AppConfig> {
   loadDotEnv()
 
-  const { usernames } = await readSiteConfig()
+  const { usernames, screenshotThemes } = await readSiteConfig()
   const srcRepo: string | null = process.env.GITHUB_REPOSITORY ?? null
   const owner = process.env.GITHUB_REPOSITORY_OWNER?.trim() || srcRepo?.split('/')[0]?.trim()
   const configLogins = parseLogins(usernames === undefined ? process.env.GH_USERNAMES : usernames)
@@ -32,7 +36,39 @@ export async function loadConfig(): Promise<AppConfig> {
       ? `${(process.env.GITHUB_SERVER_URL || 'https://github.com').replace(/\/+$/, '')}/${srcRepo}`
       : null,
     screenshotDelayMS: posInt(process.env.SCREENSHOT_DELAY_MS, 20_000),
+    screenshotThemes: parseScreenshotThemes(screenshotThemes),
   }
+}
+
+function parseScreenshotThemes(value: unknown): ScreenshotThemes {
+  if (value === undefined) return {}
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) {
+    throw new Error('Expected "screenshotThemes" to map repository names to theme selectors.')
+  }
+  const entries: [string, Partial<Record<'light' | 'dark', string>>][] = []
+  for (const [repo, themes] of Object.entries(value)) {
+    if (
+      !repo.includes('/') ||
+      typeof themes !== 'object' ||
+      themes === null ||
+      Array.isArray(themes)
+    ) {
+      throw new Error(`Invalid screenshotThemes entry: ${repo}`)
+    }
+    const selectors: Partial<Record<'light' | 'dark', string>> = {}
+    for (const [mode, selector] of Object.entries(themes)) {
+      if (
+        (mode !== 'light' && mode !== 'dark') ||
+        typeof selector !== 'string' ||
+        !selector.trim()
+      ) {
+        throw new Error(`Invalid screenshotThemes selector: ${repo}.${mode}`)
+      }
+      selectors[mode] = selector.trim()
+    }
+    entries.push([repo.toLowerCase(), selectors])
+  }
+  return Object.fromEntries(entries)
 }
 
 function loadDotEnv(): void {
